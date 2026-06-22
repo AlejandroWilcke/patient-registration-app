@@ -1,0 +1,36 @@
+{
+    "$schema": "https://www.schemastore.org/package.json",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "vite build",
+        "dev": "vite",
+        "lint": "eslint \"resources/js/**/*.{ts,tsx}\"",
+        "lint:fix": "eslint \"resources/js/**/*.{ts,tsx}\" --fix",
+        "format": "prettier \"resources/js/**/*.{ts,tsx,css,json,md}\" --write",
+        "format:check": "prettier \"resources/js/**/*.{ts,tsx,css,json,md}\" --check"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@tailwindcss/vite": "^4.0.0",
+        "@types/react": "^19.2.17",
+        "@types/react-dom": "^19.2.3",
+        "@vitejs/plugin-react": "^6.0.2",
+        "concurrently": "^9.0.1",
+        "eslint": "^10.5.0",
+        "eslint-plugin-react-hooks": "^7.1.1",
+        "eslint-plugin-react-refresh": "^0.5.3",
+        "globals": "^17.6.0",
+        "laravel-vite-plugin": "^3.1",
+        "prettier": "^3.8.4",
+        "tailwindcss": "^4.0.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.61.1",
+        "vite": "^8.0.0"
+    },
+    "dependencies": {
+        "react": "^19.2.7",
+        "react-dom": "^19.2.7",
+        "react-router": "^7.18.0"
+    }
+}

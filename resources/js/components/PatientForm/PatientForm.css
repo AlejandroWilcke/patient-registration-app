@@ -1,0 +1,222 @@
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(5px);
+}
+
+.patient-form {
+    width: min(640px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    animation: modalIn var(--transition-base);
+}
+
+.patient-form__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.patient-form__eyebrow {
+    margin: 0 0 0.35rem;
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.patient-form__title {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.45rem;
+    letter-spacing: -0.03em;
+}
+
+.patient-form__description {
+    margin: 0.35rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.patient-form__close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: var(--color-surface-soft);
+    color: var(--color-text);
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+        background var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.patient-form__close:hover:not(:disabled) {
+    border-color: var(--color-error);
+    background: var(--color-error-soft);
+    color: var(--color-error);
+    transform: translateY(-1px);
+}
+
+.patient-form__close:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.patient-form__body {
+    display: grid;
+    gap: 1rem;
+}
+
+.patient-form__field {
+    display: grid;
+    gap: 0.4rem;
+}
+
+.patient-form__label {
+    color: var(--color-text);
+    font-size: 0.88rem;
+    font-weight: 800;
+}
+
+.patient-form__input {
+    width: 100%;
+    min-height: 2.8rem;
+    padding: 0 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    background: #ffffff;
+    color: var(--color-text);
+    font: inherit;
+    outline: none;
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+}
+
+.patient-form__input:hover:not(:disabled) {
+    border-color: #94a3b8;
+}
+
+.patient-form__input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+.patient-form__input::placeholder {
+    color: #94a3b8;
+}
+
+.patient-form__input--error {
+    border-color: var(--color-error);
+    background: #fffafa;
+}
+
+.patient-form__input--error:hover:not(:disabled) {
+    border-color: var(--color-error);
+}
+
+.patient-form__input--error:focus {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+}
+
+.patient-form__row {
+    display: grid;
+    grid-template-columns: 0.45fr 1fr;
+    gap: 0.75rem;
+}
+
+.field-error {
+    margin: 0;
+    color: var(--color-error);
+    font-size: 0.82rem;
+    font-weight: 800;
+    animation: fieldErrorIn var(--transition-base);
+}
+
+.patient-form__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+}
+
+.patient-form__submit {
+    min-width: 8.5rem;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes fieldErrorIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 640px) {
+    .modal-backdrop {
+        padding: 1rem;
+    }
+
+    .patient-form {
+        padding: 1.2rem;
+    }
+
+    .patient-form__header {
+        gap: 0.75rem;
+    }
+
+    .patient-form__row {
+        grid-template-columns: 1fr;
+    }
+
+    .patient-form__footer {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+
+    .patient-form__footer .button {
+        width: 100%;
+    }
+}
